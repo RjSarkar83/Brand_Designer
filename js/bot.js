@@ -555,9 +555,13 @@ function updatedProfileLookup(query,language='hi-IN',context={}){
    `6. ArtViSiON DesiMuseum (Cultural Mural Archive): ${url('ArtVision DesiMuseum')}`,
    `7. Vastu Camera (Site Recce Compass): ${url('Vastu + Recce Camera')}`,
    `8. Relax-Indore (Interactive Arcade): ${url('Run Indore')}`,
-   `9. The Designer’s Menu (Flipbook Magazine · 85 Visuals · 339 Links): ${url("The Designer's Menu")}`
+   `9. The Designer’s Menu (Flipbook Magazine · 85 Visuals · 339 Links): ${url("The Designer's Menu")}`,
+   `10. Gold Calculator: https://rjsarkar83.github.io/mlsk/`,
+   `11. ReadOn: https://rjsarkar83.github.io/ReadOn/`,
+   `12. RJ Portfolio: https://rjsarkar83.github.io/Rj_Portfolio/`,
+   `13. ArtViSiON STUDiON: https://rjsarkar83.github.io/ArtViSiON_STUDiON/`
   ];
-  return say(`ArtViSiON ECOSYSTEM — LAUNCHPAD (9 Apps & Portals)\n`+eco.join('\n'),[url('ArtViSiON-STUDiO (Design Editor)'),VECTOR_PORTFOLIO.source,url('360 Services / Showroom'),url('Portfolio'),url('Display Counters'),url('ArtVision DesiMuseum'),url('Vastu + Recce Camera'),url('Run Indore'),url("The Designer's Menu")]);
+  return say(`ArtViSiON ECOSYSTEM — LAUNCHPAD (13 Apps & Portals)\n`+eco.join('\n'),[url('ArtViSiON-STUDiO (Design Editor)'),VECTOR_PORTFOLIO.source,url('360 Services / Showroom'),url('Portfolio'),url('Display Counters'),url('ArtVision DesiMuseum'),url('Vastu + Recce Camera'),url('Run Indore'),url("The Designer's Menu")]);
  }
  if(/\b(107 services|24 industries|240 sector|347|grand a to z|studion industries)\b/.test(q)){
   return say(`ArtViSiON STUDiON · ${ST.stats.services} A→Z SERVICES · ${ST.stats.industries} INDUSTRIES · ${ST.stats.sector_scenes} SECTOR SCENES\n\n24 INDUSTRIES\n`+ST.industries_24.map((x,i)=>`${i+1}. ${x}`).join(' · ')+`\n\n${ST.disclaimer}`,[stUrl+'#az']);

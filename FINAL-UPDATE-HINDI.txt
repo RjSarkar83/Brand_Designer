@@ -1,0 +1,9 @@
+Brand Designer — update notes
+
+1. Night mode ke front aur back display ko touch/click karne par RJ Portfolio isi tab mein khulta hai. Koi alag button nahi hai. Browser Back se wapas aayein. Display keyboard focus ke baad Enter/Space se bhi khulta hai; ad ke Skip aur Replay controls alag se kaam karte hain.
+2. Day mode Studio Apps mein Gold Calculator, ReadOn, RJ Portfolio aur ArtViSiON STUDiON add hain. Pehle ke 9 links bhi rakhe gaye hain.
+3. Card ke link aur buttons par click ya keyboard se activate karne par galti se card flip hone ka bug theek kiya gaya hai.
+4. Pichhli baar card ke neeche lagaya gaya portfolio button aur uski extra CSS hata di gayi hai. Bina verify kiye existing code nahi hataya gaya hai, taki doosre features na tootain.
+5. GitHub Pages par upload ke liye ZIP ki files ko repository ke root mein rakhein. index.html, css aur js folders ka structure same rakhein. Changes GitHub par push karne ke baad Pages deploy hone dein.
+
+Checks: JavaScript syntax aur index.html ke local assets check kiye gaye. Har OS/browser/physical device par testing nahi hui; publish se pehle mobile, tablet, desktop aur Safari/Chrome/Firefox par visual aur functional testing karein.

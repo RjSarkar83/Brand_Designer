@@ -2810,3 +2810,7 @@ html.ui-booting #classicModeSwitchBtn {
     display: none !important;
   }
 }
+
+
+.screen-portfolio-target { cursor: pointer; }
+.screen-portfolio-target:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

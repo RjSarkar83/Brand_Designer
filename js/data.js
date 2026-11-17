@@ -367,6 +367,26 @@ window.AV_DATA = {
       tag: '85 Visuals · 339 Links',
       desc: 'Interactive flipbook magazine (Issue 01 · सृजन संस्करण) with 207 pages, swipe zoom & curated inspiration links.',
       url: 'https://rjsarkar83.github.io/DesignersMenu/'
+    },
+    {
+      code: 'APP-10', title: 'Gold Calculator', tag: 'Gold · Silver · Gems',
+      desc: 'Maa Lakshmi Swarn Kala calculator for metal and gemstone values.',
+      url: 'https://rjsarkar83.github.io/mlsk/'
+    },
+    {
+      code: 'APP-11', title: 'ReadOn', tag: 'File & Document Tools',
+      desc: 'Browser-based tools for files, documents, images and text.',
+      url: 'https://rjsarkar83.github.io/ReadOn/'
+    },
+    {
+      code: 'APP-12', title: 'RJ Portfolio', tag: 'Creative Lead · Portfolio',
+      desc: 'Explore RJ Sarkar’s work, experience and production design.',
+      url: 'https://rjsarkar83.github.io/Rj_Portfolio/'
+    },
+    {
+      code: 'APP-13', title: 'ArtViSiON STUDiON', tag: 'Studio Website',
+      desc: 'Explore the ArtViSiON production design studio and its services.',
+      url: 'https://rjsarkar83.github.io/ArtViSiON_STUDiON/'
     }
   ],
 

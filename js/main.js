@@ -612,7 +612,7 @@
   renderSettingsWindow();
 
   /* ------------------------------------------------------------------------
-     8. Launchpad Apps Grid (9 Unique Studio Tools & Portals — Zero Overlap)
+     8. Launchpad Apps Grid
      ------------------------------------------------------------------------ */
   const launchpadGrid = qs('#launchpadGrid');
   if (launchpadGrid) {

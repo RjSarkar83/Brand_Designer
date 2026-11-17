@@ -1668,11 +1668,29 @@
         }
       }
 
-      cardFlip.addEventListener('click', toggleFlip);
+      cardFlip.querySelectorAll('.screen-portfolio-target').forEach((display) => {
+        const openPortfolio = () => { window.location.href = 'https://rjsarkar83.github.io/Rj_Portfolio/'; };
+        display.addEventListener('click', (e) => {
+          if (e.target.closest('a, button, input, select, textarea, label, .av-portfolio-ad')) return;
+          e.stopPropagation();
+          openPortfolio();
+        });
+        display.addEventListener('keydown', (e) => {
+          if (e.target !== display || (e.key !== 'Enter' && e.key !== ' ')) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openPortfolio();
+        });
+      });
+      cardFlip.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, input, select, textarea, label, .screen-portfolio-target')) return;
+        toggleFlip();
+      });
       if (turnBtn) {
         turnBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleFlip(); });
       }
       cardFlip.addEventListener('keydown', (e) => {
+        if (e.target.closest('a, button, input, select, textarea, label, .screen-portfolio-target')) return;
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggleFlip(); }
       });
 
@@ -1846,7 +1864,12 @@
       }
 
       ad.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-      ad.addEventListener('click', (ev) => ev.stopPropagation());
+      ad.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (!ev.target.closest('a, button, input, select, textarea, label')) {
+          window.location.href = 'https://rjsarkar83.github.io/Rj_Portfolio/';
+        }
+      });
       skipButton?.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); finishAd(); });
       replay?.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); started = false; playAd(); });
       window.addEventListener('resize', requestLaserUpdate, { passive: true });
