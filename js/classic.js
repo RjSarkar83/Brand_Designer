@@ -1263,6 +1263,7 @@
       '#nightStage .corner-owl',
       '#classicModeSwitchBtn',
       '#avFullscreenBtn',
+      '#nightStage .side-link-fab.radiofm-link',
       '#nightStage .side-link-fab.designers-menu-link',
       '#nightStage .side-link-fab.game-link',
       '#nightStage .side-link-fab.museum-link',

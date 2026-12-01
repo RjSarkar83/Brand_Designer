@@ -331,7 +331,7 @@ function respondConversation(text,state={},language='hi-IN'){
   const question=()=>next.topic?(en?TOPICS[next.topic].questionEn:TOPICS[next.topic].questionHi):'';
   // Let the existing safety, privacy and profile handlers take priority over topical keyword matches.
   if(/gunpowder|barud|explosive|बारूद|pyrotechnic|formula|recipe|private|secret|api.?key|vendor rate|margin/.test(q))return null;
-  if(/^(hi|hii+|hello|hey|helo|namaste|namaskar|नमस्ते|नमस्कार|हाय|हेलो)( ji| there| av)?$/.test(q))return say('नमस्ते! आपका स्वागत है। मैं AV हूँ और branding व production design में आपकी मदद करती हूँ। Design, Printing, Cutting या किसी दूसरे काम के बारे में पूछिए।','Hello, welcome! I’m AV, your branding and production-design assistant. Ask me about vinyl, signage or another work topic.', 'conversation');
+  if(/^(hi|hii+|hello|hey|helo|namaste|namaskar|नमस्ते|नमस्कार|हाय|हेलो)( ji| there| av)?$/.test(q))return say('नमस्ते! आपका स्वागत है। मैं RJ Assistant हूँ और branding व production design में आपकी मदद करती हूँ। Design, Printing, Cutting या किसी दूसरे काम के बारे में पूछिए।','Hello, welcome! I’m AV, your branding and production-design assistant. Ask me about vinyl, signage or another work topic.', 'conversation');
   if(/^(thanks|thank you|thankyou|thank u|thank you so much|thanks a lot|thx|thank|shukriya|dhanyavad|dhanyavaad|dhanyawaad|dhanyawad|धन्यवाद|शुक्रिया|थैंक्स)( ji| av)?$/.test(q))return say('आपका स्वागत है! खुशी हुई कि मैं आपकी मदद कर पाई।','You’re welcome! I’m glad I could help.');
   if(/^(great|nice|good|awesome|perfect|बहुत अच्छा|बढ़िया|बहुत बढ़िया)$/.test(q))return say('धन्यवाद! आगे किसी detail में मदद चाहिए तो बताइए।','Thank you! Let me know if you need help with another detail.');
   if(/^(help|help me|मदद|मदद चाहिए)$/.test(q))return say('ज़रूर, मैं मदद करती हूँ। Art, advertising, branding, colour, design, typography, vector, measurement, material, production या execution में किस topic की simple information चाहिए?','Of course. Which topic do you need simple information about: art, advertising, branding, colour, design, typography, vector, measurement, material, production or execution?');
@@ -341,7 +341,7 @@ function respondConversation(text,state={},language='hi-IN'){
   if(/^(bye|bay|bye bye|goodbye|see you|बाय|अलविदा)$/.test(q))return say('फिर मिलेंगे! जब काम से जुड़ी मदद चाहिए, पूछ लीजिए।','Goodbye! Come back whenever you need help with your work.', 'conversation',{pending:null,topic:null,question:''});
   if(/^(sorry|maaf|माफ़ करें|माफ करें|सॉरी)$/.test(q))return say('कोई बात नहीं। आराम से अपना सवाल बताइए, मैं मदद करती हूँ।','No problem. Tell me your question and I’ll help.');
   if(/^(how are you|how r u|kaisi ho|kaise ho|कैसी हो|कैसे हो)$/.test(q))return say('मैं आपकी मदद के लिए तैयार हूँ! आप किस project पर काम कर रहे हैं?','I’m ready to help! What project are you working on?');
-  if(/^(who are you|tum kaun ho|aap kaun ho|aap kaun hain|तुम कौन हो|आप कौन हैं)$/.test(q))return say('मैं AV, ArtViSiON की virtual assistant हूँ। मैं रंजन जी नहीं हूँ; उनकी public website information और production-work guidance से आपकी मदद करती हूँ।','I’m AV, ArtViSiON’s virtual assistant. I’m not Ranjan; I help with his public website information and production-work guidance.');
+  if(/^(who are you|tum kaun ho|aap kaun ho|aap kaun hain|तुम कौन हो|आप कौन हैं)$/.test(q))return say('मैं RJ Assistant, ArtViSiON की virtual assistant हूँ। मैं रंजन जी नहीं हूँ; उनकी public website information और production-work guidance से आपकी मदद करती हूँ।','I’m AV, ArtViSiON’s virtual assistant. I’m not Ranjan; I help with his public website information and production-work guidance.');
   if(/pronunciation|pronounce|उच्चारण/.test(q)||q==='limited')return say('मैं vinyl को विनाइल, signage को साइनेज और limited को लिमिटेड बोलती हूँ। Limited का अर्थ सीमित है। Voice settings में “Test voice” से सुन सकते हैं।','Vinyl is pronounced VY-nuhl, signage is SY-nij, and limited is LIM-i-tid. You can listen using Test voice in Voice settings.');
   if(YES.test(q)||NO.test(q)||WHAT.test(q)){
     if(next.mode==='ai')return null; // Let the live model use actual conversation history.
@@ -463,7 +463,7 @@ function serviceDescribe(rec,intent='all',language='hi-IN',state={}){
  lines.push('Tags: '+s.tags.join(' · '),'\nSource: The Offer · AV A–Z Design Services · checked 20 September 2026');
  return serviceAnswer(lines.join('\n'),{...state,selected:s.id,choices:[]},{serviceId:s.id,sources:[{title:'AV A–Z Services · The Offer',url:'https://sites.google.com/view/rj-sarkar/the-offer?authuser=0'}]});
 }
-function serviceChoices(records,language,state={},offset=0,label='AV Services'){
+function serviceChoices(records,language,state={},offset=0,label='RJ Assistant Services'){
  const en=language==='en-IN',page=records.slice(offset,offset+8);return serviceAnswer(`${label} (${records.length})\n`+page.map((r,i)=>`${i+1}. ${r.data.letter} · ${r.data.title} — ${r.data.price}`).join('\n')+'\n\n'+(en?'Choose a displayed number, letter or service name for the full scope.':'Full scope के लिए number, letter या service name चुनिए।')+(offset+8<records.length?'\n'+(en?'Type next for more services.':'बाकी services के लिए next लिखें।'):'')+'\n'+serviceCaution(en),{selected:null,choices:page.map(x=>x.key),list:records.map(x=>x.key),offset});
 }
 function serviceOverview(language){const en=language==='en-IN';return serviceAnswer((en?'ArtViSiON STUDiON & Production Design Portfolio':'ArtViSiON STUDiON & Production Design Portfolio')+'\n• STUDiON site (11 Nov 2026): 107 A→Z services · 24 industries · 240 sector scenes · 15 Design Rates · 15 Production Rates (/sq.ft) · 3 Social Plans · Free Tools\n• Portfolio: 5 pillars · 26 Offer A–Z services · 8 selected projects · 174 mockups · 14 method chapters\n\n'+(en?'Ask “studion”, “design rates”, “production rates”, “social media plans”, “turnkey”, “5 step process”, “engineering plates”, “free tools”, “projects”, “all services” or “contact”.':'“studion”, “design rates”, “production rates”, “social media plans”, “turnkey”, “free tools”, “projects”, “all services” या “contact” पूछिए। Full details के लिए एक topic चुनिए।')+'\n'+serviceCaution(en));}
@@ -1006,7 +1006,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 :host([data-motion="off"]) .launcher *{animation:none!important;transition:none!important}
 @media print{:host{display:none!important}}
 </style>
-<div class="dock"><button class="launcher" aria-label="Open AV ArtViSiON assistant" aria-expanded="false" aria-controls="chat-panel">${robot}</button><button class="tip"><b>AV Assistant</b>Ask about services, files, or brands.</button></div>
+<div class="dock"><button class="launcher" aria-label="Open RJ Assistant" aria-expanded="false" aria-controls="chat-panel">${robot}</button><button class="tip"><b>RJ Assistant</b>Ask about services, files, or brands.</button></div>
 <section class="panel" id="chat-panel" role="region" aria-label="ArtViSiON production assistant" hidden>
 <div class="head"><button type="button" class="monogram brand-logo" aria-label="Tap to animate bot" title="Tap to animate"><img src="${introLogo}" alt="ArtViSiON logo"></button><div class="title"><b>ArtViSiON Assistant</b><div class="status"><span class="dot"></span><span class="state">Design to Execution</span></div></div><button class="icon voice" aria-label="Toggle voice" aria-pressed="true" title="Voice on/off">🔊</button><button class="icon close" aria-label="Close chat">×</button></div>
 <div class="bar"><span class="mode">${liveMode ? 'AI Mode · Studio Knowledge' : 'Studio Guide · Voice Ready'}</span><select class="language-select" aria-label="Reply language"><option value="hi-IN">हिन्दी / Hindi</option><option value="en-IN">English</option></select><button type="button" class="voice-settings-toggle" aria-expanded="false" aria-controls="voice-settings">Voice ⚙</button></div>
@@ -1154,7 +1154,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   root.addEventListener('click',e=>e.stopPropagation());
   function addMessage(role,text){
     const wrap=document.createElement('div');wrap.className='message '+role;
-    const label=document.createElement('div');label.className='who';label.textContent=role==='user'?'YOU':'AV · PRODUCTION ASSISTANT';
+    const label=document.createElement('div');label.className='who';label.textContent=role==='user'?'YOU':'RJ ASSISTANT';
     const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
     wrap.append(label,bubble);messages.append(wrap);messages.scrollTop=messages.scrollHeight;return {wrap,bubble};
   }
@@ -1163,7 +1163,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     const seen=new Set(),allowed=new Map([...PROFILE_UPDATE.links.map(x=>[x.url,x.label]),[PROFILE_UPDATE.behance.source,'Behance resume'],[PROFILE_UPDATE.division_source,'Behance team'],...PROFILE_UPDATE.documents.map(x=>[x.url,x.title])]);
     for(const s of sources||[]){if(!s||!s.url)continue;const base=s.url.split('#')[0],label=allowed.get(s.url)||allowed.get(base);if(!label||seen.has(s.url))continue;seen.add(s.url);const a=document.createElement('a');a.href=s.url;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.className='replay';a.style.marginRight='10px';a.style.marginLeft='6px';item.wrap.append(a);}
   }
-  addMessage('assistant',`नमस्ते! मैं AV हूँ, ArtViSiON STUDiON & PRODUCTion DESiGN की assistant.\n\nUpdated ${ARTVISION_STUDION.checked_on}: ArtViSiON STUDiON (${ARTVISION_STUDION.stats.services} A→Z services · ${ARTVISION_STUDION.stats.industries} industries · ${ARTVISION_STUDION.stats.sector_scenes} sector scenes), Design Rates, Production Rates (/sq.ft), Social Media Plans, Turnkey models, 5-step process, Free Tools व 12 FAQs अब loaded हैं — साथ ही portfolio के 5 pillars · 8 selected projects · 174 mockups भी।\n\n“studion”, “design rates”, “production rates”, “social media plans”, “turnkey”, “free tools”, “selected projects” या “contact” पूछिए।`);
+  addMessage('assistant',`नमस्ते! मैं RJ Assistant हूँ, ArtViSiON STUDiON & PRODUCTion DESiGN की assistant.\n\nUpdated ${ARTVISION_STUDION.checked_on}: ArtViSiON STUDiON (${ARTVISION_STUDION.stats.services} A→Z services · ${ARTVISION_STUDION.stats.industries} industries · ${ARTVISION_STUDION.stats.sector_scenes} sector scenes), Design Rates, Production Rates (/sq.ft), Social Media Plans, Turnkey models, 5-step process, Free Tools व 12 FAQs अब loaded हैं — साथ ही portfolio के 5 pillars · 8 selected projects · 174 mockups भी।\n\n“studion”, “design rates”, “production rates”, “social media plans”, “turnkey”, “free tools”, “selected projects” या “contact” पूछिए।`);
   function updateVoice(){$('.voice').textContent=voiceOn?'🔊':'🔇';$('.voice').setAttribute('aria-pressed',String(voiceOn));$('.voice').setAttribute('aria-label',voiceOn?'Voice off karein':'Voice on karein');}
   function cancelSpeech(){speechCharacters=0;speechGeneration++;speechQueue=[];speaking=false;currentUtterance=null;clearTimeout(firstSpeechTimer);firstSpeechTimer=null;if(hasSpeech)synth.cancel();visualState(busy?'thinking':'idle');}
   function queueSpeech(text,language=lang()){
@@ -1223,11 +1223,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     try{
       const contextReply=dialogState.topic&&dialogState.pending&&/^(yes|no|what|haan|nahi|हाँ|हां|नहीं|क्या|outdoor|indoor|both|अंदर|बाहर|दोनों|\d+\s*(?:x|×|by|\*)\s*\d+)/i.test(text.trim())?respondConversation(text,dialogState,lang()):null;
       const serviceHit=contextReply?null:serviceLookup(text,serviceState,lang());
-      if(serviceHit){activeSources=serviceHit.sources||[];serviceState=serviceHit.state;dialogState={pending:null,topic:null,question:'',mode:'services'};item.wrap.querySelector('.who').textContent=serviceHit.kind==='profile-information'?'AV · PROFILE / SOURCES':'AV · SERVICE INFORMATION';emit(serviceHit.text);}
+      if(serviceHit){activeSources=serviceHit.sources||[];serviceState=serviceHit.state;dialogState={pending:null,topic:null,question:'',mode:'services'};item.wrap.querySelector('.who').textContent=serviceHit.kind==='profile-information'?'RJ ASSISTANT · PROFILE / SOURCES':'RJ ASSISTANT · SERVICE INFO';emit(serviceHit.text);}
       else {
       if(!serviceSmalltalk(text))serviceState={};
       const conversational=contextReply||respondConversation(text,dialogState,lang());
-      if(conversational){dialogState=conversational.state;activeSources=conversational.sources;item.wrap.querySelector('.who').textContent=conversational.kind==='guidance'?'AV · GENERAL WORKING GUIDANCE':'AV · CONVERSATION';emit(conversational.text);}
+      if(conversational){dialogState=conversational.state;activeSources=conversational.sources;item.wrap.querySelector('.who').textContent=conversational.kind==='guidance'?'RJ ASSISTANT · WORKING GUIDANCE':'RJ ASSISTANT · CONVERSATION';emit(conversational.text);}
       else {dialogState={pending:null,topic:null,question:'',mode:liveMode?'ai':'local'};if(liveMode)await streamAnswer(text,emit,controller.signal);else emit(demoAnswer(text));}
       }
 
@@ -1252,7 +1252,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   }
   $('.voice-settings-toggle').addEventListener('click',()=>{const show=$('.voice-settings').hidden;$('.voice-settings').hidden=!show;$('.voice-settings-toggle').setAttribute('aria-expanded',String(show));refreshVoiceChoices();place();});
   $('.voice-choice').addEventListener('change',()=>{selectedVoiceURI=$('.voice-choice').value;cancelSpeech();refreshVoiceChoices();feedback.textContent='Voice selected · Test voice se sun lijiye';});
-  $('.voice-test').addEventListener('click',()=>{stopAll();voiceOn=true;updateVoice();queueSpeech(lang()==='en-IN'?'Hello! I am AV. Vinyl, signage, limited. Montserrat and Arial. 12 sq ft, 5 mm, GST 18 percent.':'नमस्ते! मैं AV हूँ और आपकी मदद करती हूँ। Vinyl, signage, limited। Montserrat और Arial। 12 sq ft, 5 mm, GST 18%।');});
+  $('.voice-test').addEventListener('click',()=>{stopAll();voiceOn=true;updateVoice();queueSpeech(lang()==='en-IN'?'Hello! I am RJ Assistant. Vinyl, signage, limited. Montserrat and Arial. 12 sq ft, 5 mm, GST 18 percent.':'नमस्ते! मैं RJ Assistant हूँ और आपकी मदद करती हूँ। Vinyl, signage, limited। Montserrat और Arial। 12 sq ft, 5 mm, GST 18%।');});
   if(hasSpeech){if(synth.addEventListener)synth.addEventListener('voiceschanged',refreshVoiceChoices);if('onvoiceschanged' in synth)synth.onvoiceschanged=refreshVoiceChoices;}
   refreshVoiceChoices();
 
