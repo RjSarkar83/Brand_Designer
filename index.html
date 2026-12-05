@@ -72,9 +72,9 @@
   </style>
 
   <link rel="preload" as="style" href="css/styles.css">
-  <link rel="preload" as="style" href="css/classic.css">
+  <link rel="preload" as="style" href="css/classic.css?v=inf-1">
   <link rel="stylesheet" id="themeCssDay" href="css/styles.css">
-  <link rel="stylesheet" id="themeCssNight" href="css/classic.css" disabled>
+  <link rel="stylesheet" id="themeCssNight" href="css/classic.css?v=inf-1" disabled>
   <script>
     (function () {
       var m = document.documentElement.getAttribute('data-mode');
@@ -538,8 +538,45 @@
   <div id="nightStage" hidden>
 
   <button id="avFullscreenBtn" type="button" aria-label="Fullscreen"><i aria-hidden="true"><span id="avFsExpandSvg"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span id="avFsCompressSvg" style="display:none"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span></i></button>
-  <button class="corner-owl" id="owlTrigger" title="3D Portfolio" aria-label="Open 3D Portfolio">
-    <img src="owl-icon-48.png" alt="Portfolio" width="31" height="48">
+  <button class="corner-owl corner-infinity" id="owlTrigger" title="3D Portfolio" aria-label="Open 3D Portfolio">
+    <svg class="corner-inf-svg" viewBox="0 0 88 48" width="58" height="32" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="avInfSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c6cdd8"/>
+          <stop offset="30%" stop-color="#f1f4f8"/>
+          <stop offset="55%" stop-color="#aeb7c4"/>
+          <stop offset="82%" stop-color="#e4e8ef"/>
+          <stop offset="100%" stop-color="#b8c0cc"/>
+        </linearGradient>
+        <linearGradient id="avInfGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#c89a39"/>
+          <stop offset="48%" stop-color="#f8e4a8"/>
+          <stop offset="100%" stop-color="#d4a64a"/>
+        </linearGradient>
+        <linearGradient id="avInfRuby" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9e121e"/>
+          <stop offset="50%" stop-color="#e32e3d"/>
+          <stop offset="100%" stop-color="#b21624"/>
+        </linearGradient>
+      </defs>
+      <g class="inf-breathe">
+        <!-- Subtle warm 3000K architectural outer rim (zero neon bleed) -->
+        <path class="inf-rim" d="M44 24 C34 10.5 11 10.5 11 24 C11 37.5 34 37.5 44 24 C54 10.5 77 10.5 77 24 C77 37.5 54 37.5 44 24 Z" fill="none" stroke="rgba(244,218,158,0.34)" stroke-width="11.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Machined obsidian base frame -->
+        <path class="inf-base" d="M44 24 C34 10.5 11 10.5 11 24 C11 37.5 34 37.5 44 24 C54 10.5 77 10.5 77 24 C77 37.5 54 37.5 44 24 Z" fill="none" stroke="#12141c" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Brushed metallic silver core ribbon -->
+        <path class="inf-core" d="M44 24 C34 10.5 11 10.5 11 24 C11 37.5 34 37.5 44 24 C54 10.5 77 10.5 77 24 C77 37.5 54 37.5 44 24 Z" fill="none" stroke="url(#avInfSilver)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Over-under 3D center weave bridge (exact tangent along bottom-left to top-right strand) -->
+        <path d="M39.8 29.1 L48.2 18.9" fill="none" stroke="#10121a" stroke-width="8.4" stroke-linecap="butt"/>
+        <path d="M39.2 29.8 L48.8 18.2" fill="none" stroke="url(#avInfSilver)" stroke-width="5.6" stroke-linecap="round"/>
+        <!-- Counter-phased deep ruby pulse tracer -->
+        <path class="inf-flow-ruby" pathLength="100" d="M44 24 C34 10.5 11 10.5 11 24 C11 37.5 34 37.5 44 24 C54 10.5 77 10.5 77 24 C77 37.5 54 37.5 44 24 Z" fill="none" stroke="url(#avInfRuby)" stroke-width="4.4" stroke-linecap="round"/>
+        <!-- Continuous 24K champagne gold tracer -->
+        <path class="inf-flow-gold" pathLength="100" d="M44 24 C34 10.5 11 10.5 11 24 C11 37.5 34 37.5 44 24 C54 10.5 77 10.5 77 24 C77 37.5 54 37.5 44 24 Z" fill="none" stroke="url(#avInfGold)" stroke-width="4.6" stroke-linecap="round"/>
+        <!-- Crisp warm champagne specular pinpoint lead -->
+        <path class="inf-spark" pathLength="100" d="M44 24 C34 10.5 11 10.5 11 24 C11 37.5 34 37.5 44 24 C54 10.5 77 10.5 77 24 C77 37.5 54 37.5 44 24 Z" fill="none" stroke="#fff9e8" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </svg>
   </button>
   <button type="button" class="classic-mode-pill" id="classicModeSwitchBtn" aria-label="Switch to Day Mode (Apple Minimal UI)" title="Switch to Day Mode · Apple UI (T)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -671,14 +708,14 @@
                     </div>
                     <span class="av-ad-counter"><b>04</b> / 05</span>
                   </article>
-                  <article class="av-ad-scene av-ad-final" data-duration="4200" aria-hidden="true" aria-label="Scene 5 of 5. The owl icon is highlighted to open the portfolio.">
+                  <article class="av-ad-scene av-ad-final" data-duration="4200" aria-hidden="true" aria-label="Scene 5 of 5. The infinity icon is highlighted to open the portfolio.">
                     <img decoding="async" class="av-ad-art" src="assets/portfolio-ad/logo.svg" alt="ArtViSiON">
                     <div class="av-ad-wash" aria-hidden="true"></div>
                     <div class="av-ad-copy">
                       <p class="av-ad-eyebrow">ARTViSiON · PRODUCTiON DESiGN</p>
                       <h2 class="av-ad-title">Your vision,<br><em>carried all the way.</em></h2>
                       <p class="av-ad-description">Explore the full vector portfolio.</p>
-                      <span class="av-ad-cta">Tap the owl to explore <b aria-hidden="true">↖</b></span>
+                      <span class="av-ad-cta">Tap the ∞ icon to explore <b aria-hidden="true">↖</b></span>
                     </div>
                     <span class="av-ad-counter"><b>05</b> / 05</span>
                   </article>
@@ -890,7 +927,7 @@
     window.__AA_SITE_NAME__ = 'Brand Designer';
     window.__AA_SITE_URL__ = 'https://rjsarkar83.github.io/Brand_Designer/';
   </script>
-  <script src="js/bot.js?v=owl-1" defer></script>
+  <script src="js/bot.js?v=owl-2" defer></script>
   <script>
     (function () {
       if (!location.hostname || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;

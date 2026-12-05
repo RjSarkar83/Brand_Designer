@@ -4,20 +4,33 @@
     /* ===== Force intro gate on top of EVERYTHING ===== */
     #introRoot{ z-index: 2147483647 !important; }
 
-    /* ===== Compact owl badge — icon only ===== */
+    /* ===== Compact animated ArtViSiON Infinity (∞) badge — icon only ===== */
     .corner-owl{
       position:fixed;top:max(10px, env(safe-area-inset-top));left:max(10px, env(safe-area-inset-left));z-index:4000;
       -webkit-appearance:none;appearance:none;background:transparent;border:none;padding:0;margin:0;cursor:pointer;
-      width:58px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+      width:58px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
       -webkit-user-select:none;user-select:none;animation:none;touch-action:manipulation;
-      filter:drop-shadow(0 0 3px rgba(95,0,12,.7)) drop-shadow(0 0 7px rgba(70,0,8,.45));
+      filter:drop-shadow(0 0 5px rgba(244,204,132,.36)) drop-shadow(0 3px 8px rgba(0,0,0,.62));
+      transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s ease;
     }
     .corner-owl img{display:block;height:50px;width:auto;pointer-events:none;}
-    
+    .corner-owl .corner-inf-svg{display:block;width:56px;height:auto;overflow:visible;pointer-events:none;}
+    .corner-owl .inf-breathe{transform-origin:44px 24px;animation:av-inf-breathe 3.6s ease-in-out infinite;}
+    .corner-owl .inf-flow-gold{stroke-dasharray:26 74;stroke-dashoffset:0;animation:av-inf-trace 3.2s linear infinite;}
+    .corner-owl .inf-flow-ruby{stroke-dasharray:18 82;stroke-dashoffset:-50;animation:av-inf-trace-ruby 3.2s linear infinite;opacity:.92;}
+    .corner-owl .inf-spark{stroke-dasharray:4 96;stroke-dashoffset:-2;animation:av-inf-trace-spark 3.2s linear infinite;opacity:.95;}
+    @media (hover:hover) and (pointer:fine){
+      .corner-owl:hover{transform:translateY(-1px) scale(1.09);filter:drop-shadow(0 0 8px rgba(248,220,152,.58)) drop-shadow(0 4px 12px rgba(0,0,0,.68));}
+      .corner-owl:hover .inf-flow-gold,.corner-owl:hover .inf-flow-ruby,.corner-owl:hover .inf-spark{animation-duration:1.65s;}
+    }
     .corner-owl:active{transform:scale(.88) !important;}
+    @keyframes av-inf-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+    @keyframes av-inf-trace-ruby{from{stroke-dashoffset:-50}to{stroke-dashoffset:-150}}
+    @keyframes av-inf-trace-spark{from{stroke-dashoffset:-2}to{stroke-dashoffset:-102}}
+    @keyframes av-inf-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.3px) scale(1.03)}}
     @keyframes owl-speed{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
     @keyframes neon-speed{0%,100%{opacity:1}50%{opacity:.55}75%{opacity:.9}}
-    @media (max-width:480px){.corner-owl{top:max(7px, env(safe-area-inset-top));left:max(7px, env(safe-area-inset-left));width:44px;height:44px}.corner-owl img{height:38px !important}}
+    @media (max-width:480px){.corner-owl{top:max(8px, env(safe-area-inset-top));left:max(7px, env(safe-area-inset-left));width:44px;height:36px}.corner-owl img{height:38px !important}.corner-owl .corner-inf-svg{width:43px !important}}
 
 
     /* ===== Initial hidden state for ALL floating UI (before intro ends) =====
@@ -2633,9 +2646,10 @@ body.fabs-min #shareFab,body.fabs-min #audio-toggle{opacity:1!important;visibili
   z-index: 4000 !important;
 }
 
-.corner-owl.ad-owl-target img {
+.corner-owl.ad-owl-target img,
+.corner-owl.ad-owl-target .corner-inf-svg {
   transform-origin: 50% 50%;
-  filter: drop-shadow(0 0 6px rgba(244, 212, 154, .72));
+  filter: drop-shadow(0 0 7px rgba(244, 212, 154, .78));
   animation: av-owl-target-glow 1.35s ease-in-out infinite alternate;
 }
 
@@ -2702,12 +2716,18 @@ body.fabs-min #shareFab,body.fabs-min #audio-toggle{opacity:1!important;visibili
 
   .av-ad-brand img,
   .av-ad-final.is-active .av-ad-art,
-  .corner-owl.ad-owl-target img {
+  .corner-owl.ad-owl-target img,
+  .corner-owl.ad-owl-target .corner-inf-svg,
+  .corner-owl .inf-breathe,
+  .corner-owl .inf-flow-gold,
+  .corner-owl .inf-flow-ruby,
+  .corner-owl .inf-spark {
     animation: none !important;
     transform: none;
   }
 
-  .corner-owl.ad-owl-target img {
+  .corner-owl.ad-owl-target img,
+  .corner-owl.ad-owl-target .corner-inf-svg {
     filter: drop-shadow(0 0 8px rgba(244, 212, 154, .72));
   }
 
