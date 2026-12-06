@@ -1268,6 +1268,7 @@
       '#nightStage .side-link-fab.game-link',
       '#nightStage .side-link-fab.museum-link',
       '#nightStage .side-link-fab.counter-link',
+      '#nightStage .side-link-fab.blackboard-link',
       '#nightStage .side-link-fab.studio-link',
       '#nightStage .side-link-fab.portfolio-link',
       '#nightStage .side-link-fab.readon-link',
