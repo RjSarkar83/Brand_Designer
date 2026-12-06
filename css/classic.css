@@ -2199,35 +2199,37 @@
 .turn-card-btn{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;border-radius:50%!important;border:1.5px solid rgba(255,255,255,0.22)!important;background:radial-gradient(ellipse at 28% 22%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.35) 14%, transparent 42%), linear-gradient(160deg, #2a2a2a 0%, #111 18%, #000 45%, #0a0a0a 85%)!important;color:#fff!important;box-shadow:0 3px 8px rgba(0,0,0,0.45), 0 6px 14px rgba(0,0,0,0.32), inset 0 1.8px 2.5px rgba(255,255,255,0.75)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;transition:all 0.22s ease!important}
 .turn-card-btn i{font-size:10px!important;color:#fff!important}
 
-/* spacing: 40px pitch between right-bottom buttons (aligned column + safe-area inset) */
+/* Responsive spacing for the right-side app shortcuts. */
 #shareFab,#audio-toggle{right:max(8px, env(safe-area-inset-right))!important;width:28px!important;height:28px!important;z-index:99999!important}
 #shareFab{bottom:calc(64px + env(safe-area-inset-bottom))!important}
 #shareFab i{display:inline-flex!important;align-items:center;justify-content:center}
 #audio-toggle{bottom:calc(104px + env(safe-area-inset-bottom))!important;font-size:0.78rem!important;line-height:1!important}
 .side-link-fab.vastu-camera-link{bottom:calc(144px + env(safe-area-inset-bottom))!important}
-.side-link-fab.readon-link{bottom:calc(184px + env(safe-area-inset-bottom))!important}
-.side-link-fab.portfolio-link{bottom:calc(224px + env(safe-area-inset-bottom))!important}
-.side-link-fab.studio-link{bottom:calc(264px + env(safe-area-inset-bottom))!important}
-.side-link-fab.blackboard-link{bottom:calc(304px + env(safe-area-inset-bottom))!important}
-.side-link-fab.counter-link{bottom:calc(344px + env(safe-area-inset-bottom))!important}
-.side-link-fab.museum-link{bottom:calc(384px + env(safe-area-inset-bottom))!important}
-.side-link-fab.game-link{bottom:calc(424px + env(safe-area-inset-bottom))!important}
-.side-link-fab.designers-menu-link{bottom:calc(464px + env(safe-area-inset-bottom))!important}
+.side-link-fab.readon-link{bottom:calc(180px + env(safe-area-inset-bottom))!important}
+.side-link-fab.portfolio-link{bottom:calc(216px + env(safe-area-inset-bottom))!important}
+.side-link-fab.studio-link{bottom:calc(252px + env(safe-area-inset-bottom))!important}
+.side-link-fab.layoutbuddy-link{bottom:calc(288px + env(safe-area-inset-bottom))!important}
+.side-link-fab.blackboard-link{bottom:calc(324px + env(safe-area-inset-bottom))!important}
+.side-link-fab.counter-link{bottom:calc(360px + env(safe-area-inset-bottom))!important}
+.side-link-fab.museum-link{bottom:calc(396px + env(safe-area-inset-bottom))!important}
+.side-link-fab.game-link{bottom:calc(432px + env(safe-area-inset-bottom))!important}
+.side-link-fab.designers-menu-link{bottom:calc(468px + env(safe-area-inset-bottom))!important}
 .side-link-fab.radiofm-link{bottom:calc(504px + env(safe-area-inset-bottom))!important}
 @media (max-height:540px){
   .container{justify-content:flex-start!important;padding-top:max(54px, calc(env(safe-area-inset-top) + 44px))!important}
   #shareFab{bottom:calc(54px + env(safe-area-inset-bottom))!important}
   #audio-toggle{bottom:calc(90px + env(safe-area-inset-bottom))!important}
   .side-link-fab.vastu-camera-link{bottom:calc(126px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.readon-link{bottom:calc(162px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.portfolio-link{bottom:calc(198px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.studio-link{bottom:calc(234px + env(safe-area-inset-bottom))!important}
-.side-link-fab.blackboard-link{bottom:calc(270px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.counter-link{bottom:calc(306px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.museum-link{bottom:calc(342px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.game-link{bottom:calc(378px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.readon-link{bottom:calc(158px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.portfolio-link{bottom:calc(190px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.studio-link{bottom:calc(222px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.layoutbuddy-link{bottom:calc(254px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.blackboard-link{bottom:calc(286px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.counter-link{bottom:calc(318px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.museum-link{bottom:calc(350px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.game-link{bottom:calc(382px + env(safe-area-inset-bottom))!important}
   .side-link-fab.designers-menu-link{bottom:calc(414px + env(safe-area-inset-bottom))!important}
-.side-link-fab.radiofm-link{bottom:calc(450px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.radiofm-link{bottom:calc(446px + env(safe-area-inset-bottom))!important}
 }
 @media (max-height:440px){
   #fabToggle{bottom:max(12px, env(safe-area-inset-bottom))!important;width:24px!important;height:24px!important}
@@ -2235,15 +2237,16 @@
   #shareFab{bottom:calc(44px + env(safe-area-inset-bottom))!important}
   #audio-toggle{bottom:calc(72px + env(safe-area-inset-bottom))!important}
   .side-link-fab.vastu-camera-link{bottom:calc(100px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.readon-link{bottom:calc(128px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.portfolio-link{bottom:calc(156px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.studio-link{bottom:calc(184px + env(safe-area-inset-bottom))!important}
-.side-link-fab.blackboard-link{bottom:calc(212px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.counter-link{bottom:calc(240px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.museum-link{bottom:calc(268px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.game-link{bottom:calc(296px + env(safe-area-inset-bottom))!important}
-  .side-link-fab.designers-menu-link{bottom:calc(324px + env(safe-area-inset-bottom))!important}
-.side-link-fab.radiofm-link{bottom:calc(352px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.readon-link{bottom:calc(125px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.portfolio-link{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.studio-link{bottom:calc(175px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.layoutbuddy-link{bottom:calc(200px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.blackboard-link{bottom:calc(225px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.counter-link{bottom:calc(250px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.museum-link{bottom:calc(275px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.game-link{bottom:calc(300px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.designers-menu-link{bottom:calc(325px + env(safe-area-inset-bottom))!important}
+  .side-link-fab.radiofm-link{bottom:calc(350px + env(safe-area-inset-bottom))!important}
 }
 @media (max-height:620px){
   :root{--card-w:clamp(242px, min(84vw, 54dvh), 320px)}
