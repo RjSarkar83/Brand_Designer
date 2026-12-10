@@ -104,6 +104,57 @@
     }
   }
   </script>
+
+  <!-- ===== FontText quick-link (night mode, between BlackBoard and LayoutBuddy) ===== -->
+  <style id="avFontTextQuickLink">
+    /* FontText quick-link — NIGHT mode: BlackBoard ke niche, LayoutBuddy ke upar.
+       Column packed hai (har icon 36px pitch par), isliye FontText ke liye
+       BlackBoard + upar ke saare icons ko ek slot (36px) upar shift kiya gaya hai.
+       !important isliye ki css/classic.css me har icon ki bottom !important hai. */
+    html body .side-link-fab.fonttext-link.fonttext-link{
+      width:28px!important;height:28px!important;
+      bottom:calc(324px + env(safe-area-inset-bottom))!important;
+      right:max(8px, env(safe-area-inset-right))!important;
+    }
+    html body .side-link-fab.blackboard-link.blackboard-link{bottom:calc(360px + env(safe-area-inset-bottom))!important}
+    html body .side-link-fab.counter-link.counter-link{bottom:calc(396px + env(safe-area-inset-bottom))!important}
+    html body .side-link-fab.museum-link.museum-link{bottom:calc(432px + env(safe-area-inset-bottom))!important}
+    html body .side-link-fab.game-link.game-link{bottom:calc(468px + env(safe-area-inset-bottom))!important}
+    html body .side-link-fab.designers-menu-link.designers-menu-link{bottom:calc(504px + env(safe-area-inset-bottom))!important}
+    html body .side-link-fab.radiofm-link.radiofm-link{bottom:calc(540px + env(safe-area-inset-bottom))!important}
+
+    /* chhoti screens (height <= 540px) — 32px step */
+    @media (max-height:540px){
+      html body .side-link-fab.fonttext-link.fonttext-link{width:24px!important;height:24px!important;bottom:calc(286px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.blackboard-link.blackboard-link{bottom:calc(318px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.counter-link.counter-link{bottom:calc(350px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.museum-link.museum-link{bottom:calc(382px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.game-link.game-link{bottom:calc(414px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.designers-menu-link.designers-menu-link{bottom:calc(446px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.radiofm-link.radiofm-link{bottom:calc(478px + env(safe-area-inset-bottom))!important}
+    }
+    /* bahut chhoti screens (height <= 440px) — 25px step */
+    @media (max-height:440px){
+      html body .side-link-fab.fonttext-link.fonttext-link{width:24px!important;height:24px!important;bottom:calc(225px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.blackboard-link.blackboard-link{bottom:calc(250px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.counter-link.counter-link{bottom:calc(275px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.museum-link.museum-link{bottom:calc(300px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.game-link.game-link{bottom:calc(325px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.designers-menu-link.designers-menu-link{bottom:calc(350px + env(safe-area-inset-bottom))!important}
+      html body .side-link-fab.radiofm-link.radiofm-link{bottom:calc(375px + env(safe-area-inset-bottom))!important}
+    }
+  </style>
+  <script>
+    /* FontText quick-link ko baaki quick icons ke saath hi fade-in karao */
+    (function () {
+      function pop() {
+        var el = document.querySelector('#nightStage .side-link-fab.fonttext-link');
+        if (el) el.classList.add('ui-pop');
+      }
+      if (document.readyState === 'complete') setTimeout(pop, 1400);
+      else window.addEventListener('load', function () { setTimeout(pop, 1400); });
+    })();
+  </script>
 </head>
 <body>
   <noscript>
@@ -193,7 +244,7 @@
                 <span class="squircle-label">WhatsApp</span>
               </a>
 
-              <a href="mailto:rjsarkar@icloud.com" class="squircle-action">
+              <a href="/cdn-cgi/l/email-protection#235149504251484251634a404f4c56470d404c4e" class="squircle-action">
                 <span class="squircle-icon">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22,6 12,13 2,6"/></svg>
                 </span>
@@ -284,7 +335,7 @@
             </div>
 
             <footer class="card-foot">
-              <button type="button" class="foot-copy-btn" data-copy="rjsarkar@icloud.com" title="Copy email">rjsarkar@icloud.com</button>
+              <button type="button" class="foot-copy-btn" data-copy="rjsarkar@icloud.com" title="Copy email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="88fae2fbe9fae3e9fac8e1ebe4e7fdeca6ebe7e5">[email&#160;protected]</a></button>
               <button type="button" class="foot-cta-btn" data-open-sheet="briefSheet">Start Brief →</button>
             </footer>
           </section>
@@ -724,7 +775,7 @@
                 <i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></i>
                 <span>Special Offer</span>
               </a>
-              <a href="mailto:rjsarkar@icloud.com" class="contact-btn" aria-label="E-Mail">
+              <a href="/cdn-cgi/l/email-protection#f1839b8290839a9083b198929d9e8495df929e9c" class="contact-btn" aria-label="E-Mail">
                 <i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></i>
                 <span>E-Mail</span>
               </a>
@@ -833,6 +884,7 @@
 
   <a href="https://rjsarkar83.github.io/Counter/" class="side-link-fab counter-link" target="_blank" rel="noopener" aria-label="Open Service Product Display Counter" title="Service Product Display Counter" data-info="Service Product Display Counter"><i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></i></a>
   <a href="https://rjsarkar83.github.io/BlackBoard/" class="side-link-fab blackboard-link" target="_blank" rel="noopener" aria-label="Open BlackBoard" title="BlackBoard" data-info="BlackBoard"><i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></svg></i></a>
+  <a href="https://rjsarkar83.github.io/FontText/" class="side-link-fab fonttext-link" target="_blank" rel="noopener" aria-label="Open FontText" title="FontText" data-info="FontText"><i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h14"/><path d="M7 16 12 5l5 11"/><path d="M9 12.5h6"/></svg></i></a>
   <a href="https://rjsarkar83.github.io/LayoutBuddy/" class="side-link-fab layoutbuddy-link" target="_blank" rel="noopener" aria-label="Open LayoutBuddy" title="LayoutBuddy" data-info="LayoutBuddy"><i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h10V3M13 10v11M13 15h8"/></svg></i></a>
   <a href="https://rjsarkar83.github.io/ArtViSiON-STUDiO/" class="side-link-fab studio-link" target="_blank" rel="noopener" aria-label="Open ArtViSiON-STUDiO" title="ArtViSiON-STUDiO" data-info="ArtViSiON-STUDiO"><i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></i></a>
   <a href="https://rjsarkar83.github.io/RadioFM/" class="side-link-fab radiofm-link" target="_blank" rel="noopener" aria-label="Open RadioFM" title="RadioFM" data-info="RadioFM"><i aria-hidden="true"><svg class="fa-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.07C1.05 15.22 1.05 8.8 4.9 4.95M19.07 4.95C22.92 8.8 22.92 15.22 19.07 19.07"/><path d="M7.76 16.24C5.34 13.82 5.34 9.2 7.76 6.78M16.24 6.78C18.66 9.2 18.66 13.82 16.24 16.24"/><circle cx="12" cy="11.51" r="2"/></svg></i></a>
@@ -906,13 +958,14 @@
 
   <div class="apple-toast" id="appleToast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js"></script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/data.js"></script>
   <script>
     (function(){if(window.AV_DATA&&Array.isArray(window.AV_DATA.ecosystem)){window.AV_DATA.ecosystem.push({code:'APP-14',title:'RadioFM',tag:'Live FM Radio Stations',desc:'India FM Radio \u2014 tune into live FM radio stations streaming across India.',url:'https://rjsarkar83.github.io/RadioFM/'});}})();
     (function(){if(window.AV_DATA && Array.isArray(window.AV_DATA.ecosystem)){window.AV_DATA.ecosystem.push({code:'APP-15',title:'BlackBoard',tag:'Drawing & Creativity',desc:'A creative whiteboard for sketching, drawing and practice.',url:'https://rjsarkar83.github.io/BlackBoard/'});}})();
+    (function(){if(window.AV_DATA && Array.isArray(window.AV_DATA.ecosystem)){window.AV_DATA.ecosystem.push({code:'APP-16',title:'FontText',tag:'Alphabet & Font Designer',desc:'ArtViSiON Alphabet & Font Designer \u2014 draw, preview and export custom letterforms in the browser.',url:'https://rjsarkar83.github.io/FontText/'});}})();
   </script>
   <script>
-    (function(){if(window.AV_DATA && Array.isArray(window.AV_DATA.ecosystem)){window.AV_DATA.ecosystem.push({code:'APP-16',title:'LayoutBuddy',tag:'2D Layout Designer',desc:'Design simple 2D layouts with draggable objects, smart guides and PNG or SVG export.',url:'https://rjsarkar83.github.io/LayoutBuddy/'});}})();
+    (function(){if(window.AV_DATA && Array.isArray(window.AV_DATA.ecosystem)){window.AV_DATA.ecosystem.push({code:'APP-17',title:'LayoutBuddy',tag:'2D Layout Designer',desc:'Design simple 2D layouts with draggable objects, smart guides and PNG or SVG export.',url:'https://rjsarkar83.github.io/LayoutBuddy/'});}})();
   </script>
   <script src="js/qr.js"></script>
   <script src="js/classic.js"></script>
@@ -945,5 +998,5 @@
       else window.addEventListener('load', function () { setTimeout(loadTracker, 3500); });
     })();
   </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a679ac86b8e87edf',t:'MTc5Njg3ODcwMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a679ac86b8e87edf',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
